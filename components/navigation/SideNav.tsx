@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
-export default function Sidebar() {
+export default function Sidebar({ mobileOpen = false }: { mobileOpen?: boolean }) {
     const { isOpen } = useSidebarStore();
 
     const side = [
@@ -18,11 +18,20 @@ export default function Sidebar() {
         { id: 8, src: "/img/turn-off.png", name: "Logout", link: "logout" },
     ];
 
+    // Mobile: show/hide sidebar based on mobileOpen, Desktop: use isOpen
+    let isMobile = false;
+    if (typeof window !== "undefined") {
+        isMobile = window.innerWidth < 768;
+    }
+    const sidebarVisible = isMobile ? mobileOpen : true;
+    const sidebarWidth = isMobile ? (mobileOpen ? "w-[200px]" : "w-0") : (isOpen ? "w-[85px]" : "w-[200px]");
+
     return (
         <div
-            className={`h-screen transition-all duration-300 ${isOpen ? "w-[85px]" : "w-[200px]"
-                }`}
+            className={`bg-white text-black h-screen transition-all duration-300 overflow-hidden ${sidebarWidth}`}
+            style={{ display: sidebarVisible ? "block" : "none" }}
         >
+            {/* ...existing code... */}
             <div className="log flex items-center justify-center h-[70px]">
                 <span className="text-[#0C3EAE] font-bold text-2xl">
                     W <span className="text-[#991094]">S</span>
@@ -32,8 +41,7 @@ export default function Sidebar() {
                 {side.map((item) => (
                     <Link key={item.id} href={`/${item.link || ""}`}>
                         <div
-                            className={`flex items-center px-3 py-4 rounded-xl mx-auto hover:bg-[#f0f3f5] ${isOpen ? "justify-center" : "gap-4"
-                                }`}
+                            className={`flex items-center px-3 py-4 rounded-xl mx-auto hover:bg-[#f0f3f5] ${isOpen ? "justify-center" : "gap-4"}`}
                         >
                             <Image
                                 width={20}

@@ -2,6 +2,18 @@ import AntdTableWithControls from "@/components/tables/TableRow"
 import { HCard, SCard } from "@/components/ui/card"
 
 export default function Holding() {
+    const data = [
+        { key: 1, stock: "TATAPOWER", ltp: "₹106", quantity: 1000, totalInvestment: "₹131,160", currentValue: "₹106,200", pnl: "8.70", netChg: "+19.02 %", dayChg: "-24.95 %" },
+        { key: 2, stock: "SBIN", ltp: "₹106", quantity: 1000, totalInvestment: "₹131,160", currentValue: "₹106,200", pnl: "8.70", netChg: "+19.02 %", dayChg: "-24.95 %" },
+        { key: 3, stock: "WIPRO", ltp: "₹106", quantity: 1000, totalInvestment: "₹131,160", currentValue: "₹106,200", pnl: "8.70", netChg: "+19.02 %", dayChg: "-24.95 %" },
+        { key: 4, stock: "TATASTEEL", ltp: "₹106", quantity: 1000, totalInvestment: "₹131,160", currentValue: "₹106,200", pnl: "8.70", netChg: "+19.02 %", dayChg: "-24.95 %" },
+        { key: 5, stock: "GAIL", ltp: "₹106", quantity: 1000, totalInvestment: "₹131,160", currentValue: "₹106,200", pnl: "8.70", netChg: "+19.02 %", dayChg: "-24.95 %" },
+        { key: 6, stock: "SAIL", ltp: "₹106", quantity: 1000, totalInvestment: "₹131,160", currentValue: "₹106,200", pnl: "8.70", netChg: "+19.02 %", dayChg: "-24.95 %" },
+        { key: 7, stock: "IOC", ltp: "₹106", quantity: 1000, totalInvestment: "₹131,160", currentValue: "₹106,200", pnl: "8.70", netChg: "+19.02 %", dayChg: "-24.95 %" },
+        { key: 8, stock: "IDFC", ltp: "₹106", quantity: 1000, totalInvestment: "₹131,160", currentValue: "₹106,200", pnl: "8.70", netChg: "+19.02 %", dayChg: "-24.95 %" },
+        { key: 9, stock: "KTKBANK", ltp: "₹106", quantity: 1000, totalInvestment: "₹131,160", currentValue: "₹106,200", pnl: "8.70", netChg: "+19.02 %", dayChg: "-24.95 %" },
+    ];
+
     const Cards = [
         {
             id: 1,
@@ -39,7 +51,7 @@ export default function Holding() {
 
 
     return (
-        <div className="p-[30px] bg-[#f0f3f5] w-full">
+        <div className="p-[30px] bg-[#f0f3f5] text-black w-full">
             <div>
                 <h2 className="font-[700] text-[32px]">Holding(20)</h2>
             </div>
@@ -48,7 +60,7 @@ export default function Holding() {
                 <div className="my-8 grid grid-cols-1 lg:grid-cols-4 md:grid-cols-3 gap-4">
 
                     {Cards.map((card, i) => (
-                        <SCard
+                        <SCard id={card.id}
                             name={card.name} value={card.value} per={card?.per} up={card?.up} info={card?.info}
                         />
                     ))}

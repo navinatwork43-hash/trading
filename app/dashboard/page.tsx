@@ -2,6 +2,7 @@ import SplineAreaChart from "@/components/charts/AreaChart"
 import PieChart from "@/components/charts/PieChart"
 import AddUserButton from "@/components/ui/Button"
 import { HCard } from "@/components/ui/card"
+import PageWrapper from "@/components/ui/pagewrapper"
 
 import { FiRefreshCw } from "react-icons/fi"
 
@@ -81,7 +82,7 @@ export default function Dashboard() {
 
     const categories = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'];
     return (
-        <div className="p-[30px] bg-[#f0f3f5] w-full">
+        <PageWrapper>
             <div className="md:flex justify-between items-center">
                 <h2 className="font-[700] text-[32px]">Dashboard</h2>
 
@@ -139,6 +140,6 @@ export default function Dashboard() {
                     </div>
                 </div>
             </div>
-        </div>
+        </PageWrapper>
     )
 }
