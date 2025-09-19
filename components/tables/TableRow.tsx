@@ -6,62 +6,10 @@ import * as XLSX from "xlsx";
 
 const { Option } = Select;
 
-const data = [
-    { key: 1, stock: "TATAPOWER", ltp: "₹106", quantity: 1000, totalInvestment: "₹131,160", currentValue: "₹106,200", pnl: "8.70", netChg: "+19.02 %", dayChg: "-24.95 %" },
-    { key: 2, stock: "SBIN", ltp: "₹106", quantity: 1000, totalInvestment: "₹131,160", currentValue: "₹106,200", pnl: "8.70", netChg: "+19.02 %", dayChg: "-24.95 %" },
-    { key: 3, stock: "WIPRO", ltp: "₹106", quantity: 1000, totalInvestment: "₹131,160", currentValue: "₹106,200", pnl: "8.70", netChg: "+19.02 %", dayChg: "-24.95 %" },
-    { key: 4, stock: "TATASTEEL", ltp: "₹106", quantity: 1000, totalInvestment: "₹131,160", currentValue: "₹106,200", pnl: "8.70", netChg: "+19.02 %", dayChg: "-24.95 %" },
-    { key: 5, stock: "GAIL", ltp: "₹106", quantity: 1000, totalInvestment: "₹131,160", currentValue: "₹106,200", pnl: "8.70", netChg: "+19.02 %", dayChg: "-24.95 %" },
-    { key: 6, stock: "SAIL", ltp: "₹106", quantity: 1000, totalInvestment: "₹131,160", currentValue: "₹106,200", pnl: "8.70", netChg: "+19.02 %", dayChg: "-24.95 %" },
-    { key: 7, stock: "IOC", ltp: "₹106", quantity: 1000, totalInvestment: "₹131,160", currentValue: "₹106,200", pnl: "8.70", netChg: "+19.02 %", dayChg: "-24.95 %" },
-    { key: 8, stock: "IDFC", ltp: "₹106", quantity: 1000, totalInvestment: "₹131,160", currentValue: "₹106,200", pnl: "8.70", netChg: "+19.02 %", dayChg: "-24.95 %" },
-    { key: 9, stock: "KTKBANK", ltp: "₹106", quantity: 1000, totalInvestment: "₹131,160", currentValue: "₹106,200", pnl: "8.70", netChg: "+19.02 %", dayChg: "-24.95 %" },
-];
 
 
 export default function AntdTableWithControls() {
-    const [search, setSearch] = useState("");
-    const [filterRole, setFilterRole] = useState<string | null>(null);
 
-    const filteredData = data.filter((item) => {
-        const matchesSearch =
-            item.stock.toLowerCase().includes(search.toLowerCase()) ||
-            item.ltp.toLowerCase().includes(search.toLowerCase()) ||
-            item.totalInvestment.toLowerCase().includes(search.toLowerCase()) ||
-            item.currentValue.toLowerCase().includes(search.toLowerCase());
-
-        const matchesFilter = filterRole ? item.stock === filterRole : true;
-        return matchesSearch && matchesFilter;
-    });
-
-    const handleDownload = () => {
-        const worksheet = XLSX.utils.json_to_sheet(filteredData);
-        const workbook = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(workbook, worksheet, "TableData");
-        XLSX.writeFile(workbook, "table-data.xlsx");
-    };
-
-    const columns = [
-        { title: "Sr. No.", dataIndex: "key", key: "key" },
-        { title: "Stocks", dataIndex: "stock", key: "stock" },
-        { title: "LTP", dataIndex: "ltp", key: "ltp" },
-        { title: "Quantity", dataIndex: "quantity", key: "quantity" },
-        { title: "Total Investment", dataIndex: "totalInvestment", key: "totalInvestment" },
-        { title: "Current Value", dataIndex: "currentValue", key: "currentValue" },
-        { title: "P&L", dataIndex: "pnl", key: "pnl" },
-        { title: "Net chg.", dataIndex: "netChg", key: "netChg" },
-        { title: "Day chg.", dataIndex: "dayChg", key: "dayChg" },
-        {
-            title: "Actions",
-            key: "actions",
-            render: (_: any, record: any) => (
-                <div className="flex gap-2">
-                    <Button className="!text-white !bg-red-600" size="small">Buy</Button>
-                    <Button className="!text-white !bg-green-600" size="small">Sell</Button>
-                </div>
-            ),
-        },
-    ];
 
     return (
         <div className="w-full p-4">
@@ -93,8 +41,8 @@ export default function AntdTableWithControls() {
             </div>
 
             <Table
-                columns={columns}
-                dataSource={filteredData}
+                columns={ }
+                dataSource={ }
                 pagination={{ pageSize: 5 }}
                 className="w-full"
             />

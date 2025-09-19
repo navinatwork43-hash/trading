@@ -86,7 +86,7 @@ export default function Dashboard() {
             <div className="md:flex justify-between items-center">
                 <h2 className="font-[700] text-[32px]">Dashboard</h2>
 
-                <div className="md:flex items-center gap-4 ">
+                <div className="space-y-6 md:flex items-center gap-4 ">
                     <select defaultValue="Pick a Runtime" className="select w-[216px] h-[34px] rounded-[20px] bg-white px-6 outline-none">
                         <option disabled={true}>Pick a Runtime</option>
                         <option>npm</option>
@@ -107,7 +107,7 @@ export default function Dashboard() {
                 </div>
             </div>
 
-            <div>
+            <div className="">
                 <div className="grid mt-8 lg:grid-cols-4 md:grid-cols-2 gap-x-[20px] gap-y-[30px] grid-cols-1 mx-auto">
 
                     {Cards.map((card, i) => (
@@ -115,9 +115,9 @@ export default function Dashboard() {
                     ))}
                 </div>
 
-                <div className="info mt-8 grid lg:grid-cols-4 md:grid-cols-3 gap-3">
+                <div className="info mt-8 grid lg:grid-cols-4 md:grid-cols-2 gap-3">
                     {orders.map((order, i) => (
-                        <div key={i} className="p-4 bg-white rounded-[14px] shadow-lg w-[240px] md:w-auto">
+                        <div key={i} className="p-4 bg-white rounded-[14px] shadow-lg w-[240px] lg:w-auto">
                             <div className="font-medium text-gray-500">{order.heading}</div>
                             <div className="font-bold text-[28px]">40,689</div>
                         </div>
@@ -125,7 +125,7 @@ export default function Dashboard() {
                 </div>
                 <div className="flex flex-col md:flex-row justify-center gap-4 mt-8">
 
-                    <div className="md:flex-3 bg-white rounded-xl p-4 w-[350px] ">
+                    <div className="lg:flex-3 bg-white rounded-xl p-4 w-[350px] ">
                         <SplineAreaChart
                             series={splineSeries}
                             xaxisCategories={categories}
@@ -135,7 +135,7 @@ export default function Dashboard() {
                         />
 
                     </div>
-                    <div className="md:flex-1 w-[350px] bg-white rounded-xl p-4">
+                    <div className="lg:flex-1 w-[350px] bg-white rounded-xl p-4">
                         <PieChart series={series} labels={labels} type="donut" height={300} />
                     </div>
                 </div>

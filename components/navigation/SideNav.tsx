@@ -12,26 +12,18 @@ export default function Sidebar({ mobileOpen = false }: { mobileOpen?: boolean }
         { id: 2, src: "/img/holdings.png", name: "Holding", link: "holding" },
         { id: 3, src: "/img/market_depth.png", name: "Market Depth", link: "market-depth" },
         { id: 4, src: "/img/portfolio.png", name: "Portfolio", link: "portfolio" },
-        { id: 5, src: "/img/trading.png", name: "Trading" },
-        { id: 6, src: "/img/clock.png", name: "Schedular", link: "schedular" },
-        { id: 7, src: "/img/setting.png", name: "Setting", link: "setting" },
-        { id: 8, src: "/img/turn-off.png", name: "Logout", link: "logout" },
+        { id: 5, src: "/img/trading.png", name: "Trading", link: "trading" },
+        { id: 6, src: "/img/trading-account.png", name: "Trading Account", link: "trading-account" },
+        { id: 7, src: "/img/clock.png", name: "Schedular", link: "schedular" },
+        { id: 8, src: "/img/setting.png", name: "Setting", link: "setting" },
+        { id: 9, src: "/img/turn-off.png", name: "Logout", link: "logout" },
     ];
 
-    // Mobile: show/hide sidebar based on mobileOpen, Desktop: use isOpen
-    let isMobile = false;
-    if (typeof window !== "undefined") {
-        isMobile = window.innerWidth < 768;
-    }
-    const sidebarVisible = isMobile ? mobileOpen : true;
-    const sidebarWidth = isMobile ? (mobileOpen ? "w-[200px]" : "w-0") : (isOpen ? "w-[85px]" : "w-[200px]");
 
     return (
-        <div
-            className={`bg-white text-black h-screen transition-all duration-300 overflow-hidden ${sidebarWidth}`}
-            style={{ display: sidebarVisible ? "block" : "none" }}
+        <div className={`text-black bg-white transition-all ease-in-out duration-300 ${isOpen ? "w-[0px] sm:w-[80px]" : "w-[200px] "}`}
         >
-            {/* ...existing code... */}
+
             <div className="log flex items-center justify-center h-[70px]">
                 <span className="text-[#0C3EAE] font-bold text-2xl">
                     W <span className="text-[#991094]">S</span>

@@ -36,7 +36,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={nunitoSans.variable}>
       <body
-        className="font-sans max-w-[1920px] mx-auto  bg-white text-black"
+        className="font-sans max-w-[1920px] mx-auto  bg-white text-black overflow-hidden"
       >
         <div className="flex">
           <Sidebar />
