@@ -7,7 +7,7 @@ import { FaRegEdit } from 'react-icons/fa';
 import { IoEyeOutline } from 'react-icons/io5';
 import { RiDeleteBin5Line } from 'react-icons/ri';
 
-function tradingAccount() {
+export default function TradingAccount() {
     const Cards = [
         {
             id: 1, name: "Total Client", img: '/assert/susers.png',
@@ -75,5 +75,3 @@ function tradingAccount() {
         </PageWrapper>
     )
 }
-
-export default tradingAccount

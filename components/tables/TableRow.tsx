@@ -1,16 +1,16 @@
 "use client";
-import React, { useState } from "react";
 import { Table, Input, Button, Select } from "antd";
 import { DownloadOutlined, SearchOutlined } from "@ant-design/icons";
 import * as XLSX from "xlsx";
+import { useState } from "react";
 
 const { Option } = Select;
 
 
 
-export default function AntdTableWithControls() {
-
-
+export default function AntdTableWithControls({ columns, filteredData, download }: any) {
+    const [search, setSearch] = useState("");
+    const [filterRole, setFilterRole] = useState<string | null>(null);
     return (
         <div className="w-full p-4">
             <div className="flex justify-between items-center mb-4 gap-2">
@@ -35,14 +35,14 @@ export default function AntdTableWithControls() {
                     <Option value="SBIN">SBIN</Option>
                 </Select>
 
-                <Button type="primary" icon={<DownloadOutlined />} onClick={handleDownload}>
+                <Button type="primary" icon={<DownloadOutlined />} onClick={download}>
                     Download
                 </Button>
             </div>
 
             <Table
-                columns={ }
-                dataSource={ }
+                columns={columns}
+                dataSource={filteredData}
                 pagination={{ pageSize: 5 }}
                 className="w-full"
             />
